@@ -1,0 +1,90 @@
+.consulta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--texto);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.consulta-titulo {
+  margin: 0;
+  color: var(--texto);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.consulta-campo {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #e8dcf4;
+  color: var(--texto);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.consulta-campo:focus-visible {
+  outline: 2px solid var(--morado);
+}
+
+.consulta-boton {
+  align-self: flex-end;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--morado);
+  color: #fff;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.consulta-boton:hover,
+.consulta-boton:focus-visible {
+  background: #362473;
+  transform: translateY(-2px);
+}
+/* Etiquetas flotantes */
+.flotante {
+  position: relative;
+}
+
+.consulta .flotante .consulta-campo {
+  display: block;
+  border: 2px solid #c9b3df;
+  transition: border-color 0.3s ease;
+}
+
+.flotante label {
+  position: absolute;
+  top: 1.45rem;
+  left: 0.6rem;
+  padding: 0 0.35rem;
+  color: var(--morado);
+  line-height: 1.2;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: top 0.25s ease, font-size 0.25s ease, background 0.25s ease;
+}
+
+.consulta .flotante .consulta-campo:focus {
+  border-color: var(--morado);
+  outline: none;
+}
+
+/* Sube al borde y abre el hueco */
+.flotante .consulta-campo:focus + label,
+.flotante .consulta-campo:not(:placeholder-shown) + label {
+  top: 1px;
+  background: linear-gradient(to bottom, #fff 50%, #e8dcf4 50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flotante label {
+    transition: none;
+  }
+}

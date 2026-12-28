@@ -16,3 +16,9 @@ import '../pages/home/home.css';
 import '../pages/home/home';
 
 import '../components/header/header';
+
+import '../components/contact-form/contact-form';
+import '../components/contact-form/contact-form.css';
+
+import '../styles/services.css';
+import '../pages/about-nobor/about-nobor.css';

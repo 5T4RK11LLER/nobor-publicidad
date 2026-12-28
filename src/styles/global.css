@@ -2,3 +2,29 @@ body {
   background: var(--fondo)!important;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
+
+/* Color común de los botones (el "body" les da prioridad) */
+body .seccion-boton,
+body .negocio-boton,
+body .consulta-boton,
+body .contact-pill,
+body .proyectos-nav {
+  background: var(--morado);
+  color: #fff;
+}
+
+body .seccion-boton:hover,
+body .seccion-boton:focus-visible,
+body .negocio-boton:hover,
+body .negocio-boton:focus-visible,
+body .consulta-boton:hover,
+body .consulta-boton:focus-visible,
+body .contact-pill:hover,
+body .contact-pill:focus-visible,
+body .proyectos-nav:hover:not(:disabled),
+body .equipo .equipo-boton:hover,
+body .equipo .equipo-boton:focus-visible {
+  border-color: var(--morado-intenso);
+  background: var(--morado-intenso);
+  color: #fff;
+}

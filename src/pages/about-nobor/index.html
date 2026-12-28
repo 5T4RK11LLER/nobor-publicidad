@@ -3,13 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nobor Publicidad</title>
+  <title>Nobor-Publicidad | Sobre nosotros</title>
+
+  <!-- ======================================================================
+       INICIO: FAVICON Y MANIFEST
+       ====================================================================== -->
+  <link rel="icon" type="image/png" href="/icon/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/icon/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/icon/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="/icon/favicon/site.webmanifest" />
+  <meta name="theme-color" content="#2e1a47" />
+  <!-- ======================================================================
+       FIN: FAVICON Y MANIFEST
+       ====================================================================== -->
+
+  <!-- ======================================================================
+       INICIO: PREVIEW AL COMPARTIR (OPEN GRAPH / TWITTER)
+       ====================================================================== -->
+  <meta name="description" content="Conoce a Nobor Publicidad: nuestra historia, enfoque y misión para ayudar a marcas y emprendedores a crecer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nobor Publicidad | Sobre nosotros" />
+  <meta property="og:description" content="Estrategias de comunicación profesional para marcas en toda la Isla y en el exterior." />
+  <meta property="og:image" content="/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/og-preview.jpg" />
+  <!-- ======================================================================
+       FIN: PREVIEW AL COMPARTIR
+       ====================================================================== -->
 </head>
 <body>
   <!-- header -->
-  <main>
-    <!-- contenido propio de la página -->
+
+  <main class="nobor-about">
+    <div class="container nobor-hero-grid">
+      <div class="nobor-intro">
+        <p class="seccion-cabecera">
+          <a class="seccion-boton" href="#mision">
+            Sobre nosotros <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </p>
+
+        <h1 class="nobor-titulo">Sobre Nobor</h1>
+
+        <p class="nobor-texto">
+          La convicción de que un buen negocio merece ser conocido nos impulsa a conectar a empresarios y emprendedores privados con las personas que realmente importan. Hoy, Nobor Publicidad diseña estrategias de comunicación profesional para marcas en toda la Isla y en el exterior. ¿Listo para ser nuestra próxima historia de éxito?
+        </p>
+      </div>
+
+      <div class="nobor-media nobor-media--glow">
+        <img
+          class="nobor-foto"
+          src="/equipo/nobor-historia.jpg"
+          alt="Equipo de Nobor Publicidad planificando estrategias de marca"
+          width="480"
+          height="420"
+          loading="lazy"
+        />
+      </div>
+    </div>
   </main>
+
+  <section class="nobor-mision" id="mision" aria-labelledby="mision-titulo">
+    <div class="container nobor-mision-grid">
+      <div class="nobor-media nobor-media--marco">
+        <img
+          class="nobor-foto"
+          src="/equipo/nobor-mision.jpg"
+          alt="Sesión creativa de Nobor Publicidad enfocada en el crecimiento de clientes"
+          width="480"
+          height="420"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="nobor-mision-contenido">
+        <h2 class="nobor-mision-titulo" id="mision-titulo">
+          ¿Nuestra misión?<br />
+          Ayudar a tu negocio a alcanzar<br />
+          su máximo potencial
+        </h2>
+
+        <p class="nobor-mision-texto">
+          El mundo comercial y digital no deja de moverse, y destacar entre tanto ruido requiere algo más que buena intención. En Nobor Publicidad ayudamos a empresarios y emprendedores privados a aprovechar cada oportunidad para dar a conocer lo que ofrecen y atraer más clientes. Esa ha sido nuestra convicción desde el principio.
+        </p>
+
+        <a class="nobor-boton" href="/contact/">Contacto</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nobor-cta" aria-labelledby="nobor-cta-titulo">
+    <div class="container">
+      <div class="nobor-cta-panel">
+        <div class="nobor-cta-info">
+          <p class="nobor-cta-texto">
+            Nobor Publicidad nació bajo una idea clara: la publicidad no solo debe hacer que tu negocio se vea bien, debe ayudarte a crecer. Por eso nos enfocamos en comunicar el valor real de lo que haces de forma profesional, conectando tu marca directamente con tu público objetivo.
+          </p>
+
+          <h2 class="nobor-cta-subtitulo" id="nobor-cta-titulo">¿Listos para empezar?</h2>
+
+          <p class="nobor-cta-texto">
+            Trabajamos desde Santiago de Cuba para el mundo, acompañando a marcas ambiciosas —desde negocios locales en cualquier provincia de la Isla hasta proyectos en otros países. Somos una agencia construida sobre estrategia clara, comunicación profesional y resultados que atraen clientes.
+          </p>
+        </div>
+
+        <form class="nobor-cta-form" action="/contact/" method="post" novalidate>
+          <h3 class="nobor-cta-form-titulo">
+            Construido para aquellos que ansían grandeza
+          </h3>
+
+          <div class="nobor-cta-campos">
+            <div class="flotante">
+              <input
+                class="nobor-cta-campo"
+                id="nobor-nombre"
+                name="nombre"
+                type="text"
+                placeholder=" "
+                autocomplete="name"
+                required
+              />
+              <label for="nobor-nombre">Nombre</label>
+            </div>
+
+            <div class="flotante">
+              <input
+                class="nobor-cta-campo"
+                id="nobor-email"
+                name="email"
+                type="email"
+                placeholder=" "
+                autocomplete="email"
+                required
+              />
+              <label for="nobor-email">Email</label>
+            </div>
+
+            <div class="flotante">
+              <input
+                class="nobor-cta-campo"
+                id="nobor-telefono"
+                name="telefono"
+                type="tel"
+                placeholder=" "
+                autocomplete="tel"
+              />
+              <label for="nobor-telefono">Phone</label>
+            </div>
+          </div>
+
+          <button class="nobor-cta-submit" type="submit">Solicita una llamada</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
   <!-- footer -->
 </body>
 </html>

@@ -18,6 +18,7 @@ const read = (p) => fs.readFileSync(resolve(p), 'utf8');
 
 const headerPath = 'src/components/header/header.html';
 const footerPath = 'src/components/footer/footer.html';
+const formPath = 'src/components/contact-form/contact-form.html';
 
 // Se leen de nuevo en cada compilación
 function renderPageTemplate(templatePath, filename) {
@@ -27,6 +28,7 @@ function renderPageTemplate(templatePath, filename) {
   return read(templatePath)
     .replace('<!-- header -->', () => read(headerPath))
     .replace('<!-- footer -->', () => read(footerPath))
+    .replace('<!-- contact-form -->', () => read(formPath))
     .replace(/(src|href)="\/(?!\/)/g, `$1="${base}`);
 }
 
@@ -34,7 +36,7 @@ function renderPageTemplate(templatePath, filename) {
 const watchHtmlPlugin = {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap('WatchHtml', (compilation) => {
-      [headerPath, footerPath, ...pages.map((p) => p.template)]
+      [headerPath, footerPath, formPath, ...pages.map((p) => p.template)]
         .forEach((file) => compilation.fileDependencies.add(resolve(file)));
     });
   },
