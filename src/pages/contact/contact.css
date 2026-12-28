@@ -1,0 +1,289 @@
+.charla {
+  padding-block: 4rem;
+  background: #2e1a47;
+  color: var(--fondo);
+  text-align: center;
+}
+
+.charla .container {
+  max-width: 900px;
+}
+
+.charla-titulo {
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.charla-subtitulo {
+  margin: 1.5rem 0 3rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.charla-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+
+.charla-datos a {
+  color: var(--fondo);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.charla-datos .charla-correo {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.charla-datos a:hover,
+.charla-datos a:focus-visible {
+  color: #d2b0e8;
+}
+
+.charla-datos address {
+  margin: 0;
+  font-style: normal;
+}
+
+/* Formulario en dos columnas */
+.charla .consulta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding: 2rem;
+  border: 0;
+  background: var(--fondo);
+  text-align: left;
+}
+
+.charla .charla-ancho {
+  grid-column: 1 / -1;
+}
+
+.charla .consulta-boton {
+  justify-self: center;
+}
+
+.charla .flotante .consulta-campo {
+  border-color: #b79bd1;
+  background: #b79bd1;
+  color: #000;
+}
+
+.charla .flotante .consulta-campo:focus {
+  border-color: var(--morado);
+}
+
+.charla .flotante label {
+  color: #2e0d3f;
+}
+
+.charla .flotante .consulta-campo:focus + label,
+.charla .flotante .consulta-campo:not(:placeholder-shown) + label {
+  background: linear-gradient(to bottom, var(--fondo) 50%, #b79bd1 50%);
+}
+
+@media (max-width: 767.98px) {
+  .charla {
+    padding-block: 2.5rem;
+  }
+
+  .charla-datos,
+  .charla .consulta {
+    grid-template-columns: 1fr;
+  }
+
+  .charla .consulta {
+    padding: 1.25rem;
+  }
+}
+
+/* Ubicación y mapa */
+.ubicacion {
+  padding-block: 4rem 5rem;
+}
+
+.ubicacion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.ubicacion-titulo {
+  margin-block: 2rem;
+  color: var(--texto);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ubicacion-texto {
+  max-width: 45ch;
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.95rem;
+}
+
+.ubicacion-mapa {
+  width: 100%;
+  height: 380px;
+  border: 0;
+  border-radius: 2.5rem;
+  box-shadow: 0 0 60px rgba(82, 24, 130, 0.25);
+}
+
+@media (max-width: 991.98px) {
+  .ubicacion {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .ubicacion-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ubicacion-texto {
+    padding-left: 0;
+  }
+
+  .ubicacion-mapa {
+    height: 300px;
+    border-radius: 1.5rem;
+  }
+}
+
+.ubicacion-mapa {
+  overflow: hidden;
+  isolation: isolate; /* evita que el mapa tape el menú */
+}
+
+/* El tono morado se aplica solo al mapa, no al logo */
+.ubicacion .leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.35) hue-rotate(225deg) saturate(1.3) contrast(0.92);
+}
+
+/* Puntero con el logo dentro */
+.pin-nobor span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--morado);
+  box-shadow: 0 4px 14px rgba(46, 26, 71, 0.4);
+  transform: rotate(-45deg);
+}
+
+.pin-nobor img {
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff;
+  transform: rotate(45deg); /* endereza el logo */
+}
+
+.ubicacion .leaflet-container {
+  cursor: pointer;
+}
+
+/* Móvil: misma jerarquía que en computadora */
+@media (max-width: 767.98px) {
+  /* 1. Título */
+  .charla .charla-titulo {
+    font-size: clamp(3.25rem, 16vw, 6rem);
+  }
+
+  /* 2. Subtítulo */
+  .charla .charla-subtitulo {
+    margin: 0.75rem 0 1.5rem;
+    font-size: clamp(0.85rem, 4vw, 1.15rem);
+  }
+
+  /* 3. Datos en una fila y pequeños */
+  .charla .charla-datos {
+    grid-template-columns: auto auto 1fr;
+    gap: 0.5rem;
+    font-size: clamp(0.56rem, 2.5vw, 0.8rem);
+  }
+
+  /* 4. Formulario en dos columnas */
+  .charla .consulta {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 0.6rem;
+    padding: 1rem 0.75rem;
+  }
+
+  .charla .flotante label {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .charla .flotante .consulta-campo:focus + label,
+  .charla .flotante .consulta-campo:not(:placeholder-shown) + label {
+    font-size: 0.7rem;
+  }
+}
+
+/* Móvil: correo y teléfono juntos, dirección a todo lo ancho */
+@media (max-width: 767.98px) {
+  .charla .charla-datos {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 1rem 0.5rem;
+    font-size: clamp(0.7rem, 3.3vw, 0.9rem);
+  }
+
+  .charla .charla-datos li:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* El título cabe completo, con sus dos signos */
+  .charla .charla-titulo {
+    font-size: clamp(2.5rem, 13vw, 5.5rem);
+    white-space: nowrap;
+  }
+
+  /* Nombre y teléfono juntos */
+  .charla .consulta > :nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .charla .consulta > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Correo y "cómo nos conoció", cada uno en su línea */
+  .charla .consulta > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .charla .consulta > :nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+/* Etiqueta "Ubicación" a la izquierda */
+.ubicacion .seccion-cabecera {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}

@@ -1,262 +1,380 @@
-/* Estilos comunes de las páginas de servicios: web, marketing, branding y edición */
 
-/* ---------- Presentación y formulario ---------- */
+/* =====================================================
+   ESTILOS COMUNES DE LAS PÁGINAS DE SERVICIOS
+   Web, marketing, branding y edición
+===================================================== */
+
+
+/* =====================================================
+   1. PRESENTACIÓN Y FORMULARIO
+===================================================== */
+
 .web {
-  padding-block: 5.5rem 4rem;
+    padding-block: 5.5rem 4rem;
 }
 
 .web-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 1.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem 2.5rem;
 }
 
 .web-grid > div:first-child,
 .web-contenido {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
 }
 
 .web .seccion-cabecera,
 .negocio .seccion-cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    margin: 0;
 }
 
 .web-titulo {
-  margin: 0;
-  color: var(--texto);
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.12;
-  text-align: left;
-  text-wrap: balance;
+    margin: 0;
+    color: var(--texto);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-align: left;
+    text-wrap: balance;
 }
 
 .web-texto {
-  margin: 0;
-  padding: 1.25rem;
-  border-block: 1px solid #a9a6b8;
-  line-height: 1.7;
-  width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 1.25rem;
+    border-block: 1px solid #a9a6b8;
+    line-height: 1.7;
 }
 
-/* ---------- Pills de habilidades ---------- */
-.web-etiquetas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0.25rem 0 0.5rem;
-  padding: 0;
-  list-style: none;
+
+/* =====================================================
+   2. PILLS DE HABILIDADES
+===================================================== */
+
+.web .web-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    margin: 0.25rem 0 0.5rem;
+    padding: 0;
+    list-style: none;
 }
 
 .web-etiquetas li {
-  padding: 0.2rem 0.8rem;
-  border: 1px solid #362473;
-  border-radius: 50rem;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  cursor: default;
-  animation: aparecer 0.6s ease backwards;
-  transition: background-color 0.3s, color 0.3s, translate 0.3s, box-shadow 0.3s;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid #362473;
+    border-radius: 50rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    cursor: default;
+    animation: aparecer 0.6s ease backwards;
+    transition:
+        background-color 0.3s,
+        color 0.3s,
+        translate 0.3s,
+        box-shadow 0.3s;
 }
 
-.web-etiquetas li:nth-child(1) { animation-delay: 0.2s; }
-.web-etiquetas li:nth-child(2) { animation-delay: 0.4s; }
-.web-etiquetas li:nth-child(3) { animation-delay: 0.6s; }
-.web-etiquetas li:nth-child(4) { animation-delay: 0.8s; }
-.web-etiquetas li:nth-child(5) { animation-delay: 1s; }
+.web-etiquetas li:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.web-etiquetas li:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.web-etiquetas li:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.web-etiquetas li:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.web-etiquetas li:nth-child(5) {
+    animation-delay: 1s;
+}
 
 .web-etiquetas li:hover {
-  background: var(--morado);
-  color: var(--fondo);
-  translate: 0 -4px;
-  box-shadow: 0 6px 12px rgba(82, 24, 130, 0.25);
+    background: var(--morado);
+    color: var(--fondo);
+    translate: 0 -4px;
+    box-shadow: 0 6px 12px rgba(82, 24, 130, 0.25);
 }
 
 @keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.8);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.8);
+    }
 }
 
-/* ---------- Foto del equipo y detalle del servicio ---------- */
+
+/* =====================================================
+   3. FOTO DEL EQUIPO Y DETALLE DEL SERVICIO
+===================================================== */
+
 .negocio {
-  padding-block: 2rem 5rem;
+    padding-block: 2rem 5rem;
 }
 
 .negocio-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: 4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 4rem;
 }
 
 .negocio-foto {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 1.5rem;
-  box-shadow: 0 0 60px rgba(82, 24, 130, 0.25);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 60px rgba(82, 24, 130, 0.25);
 }
 
 .negocio-titulo {
-  color: var(--texto);
-  font-weight: 800;
+    color: var(--texto);
+    font-weight: 800;
 }
 
 .negocio-destacado {
-  margin-block: 1.5rem;
-  padding-block: 1rem;
-  border-block: 1px solid #a9a6b8;
+    margin-block: 1.5rem;
+    padding-block: 1rem;
+    border-block: 1px solid #a9a6b8;
 }
 
 .web-texto,
 .negocio-destacado,
 .negocio-texto {
-  text-align: justify;
-  text-align-last: left;
-  hyphens: auto;
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
 }
 
 .negocio-lista {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem 1.5rem;
-  margin-bottom: 1.5rem;
-  padding: 0;
-  list-style: none;
-  font-size: 0.85rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
 }
 
 .negocio-lista li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .negocio-lista li::before {
-  content: "✓";
-  flex: 0 0 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #bda9d1;
-  color: var(--morado);
-  font-size: 0.7rem;
-  line-height: 18px;
-  text-align: center;
+    content: "✓";
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #bda9d1;
+    color: var(--morado);
+    font-size: 0.7rem;
+    line-height: 18px;
+    text-align: center;
 }
 
 .negocio-texto {
-  font-size: 0.85rem;
+    font-size: 0.85rem;
 }
 
-/* ---------- Botón de contacto ---------- */
+
+/* =====================================================
+   4. BOTÓN DE CONTACTO
+===================================================== */
+
 .negocio-boton {
-  display: block;
-  width: fit-content;
-  margin: 1rem 0 0 auto;
-  padding: 0.6rem 1.2rem;
-  border-radius: 0.5rem;
-  background: var(--morado);
-  color: #fff;
-  text-decoration: none;
-  transition: background-color 0.3s, transform 0.3s;
+    display: block;
+    width: fit-content;
+    margin: 1rem 0 0 auto;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    background: var(--morado);
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 .negocio-boton:hover,
 .negocio-boton:focus-visible {
-  transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
-/* ---------- Tablet y móvil ---------- */
+
+/* =====================================================
+   5. RESPONSIVE - TABLETS Y MÓVILES
+===================================================== */
+
 @media (max-width: 991.98px) {
-  .web {
-    padding-block: 2.5rem 3rem;
-  }
 
-  .web-grid {
-    grid-template-columns: 1fr;
-  }
+    .web {
+        padding-block: 2.5rem 3rem;
+    }
 
-  .web-texto {
-    padding-inline: 0;
-  }
+    .web-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .web .web-grid .consulta {
-    width: 100%;
-    max-width: 480px;
-    margin-top: 1.25rem;
-    justify-self: center;
-  }
+    .web-texto {
+        padding-inline: 0;
+    }
 
-  .negocio-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+    .web .web-grid .consulta {
+        width: 100%;
+        max-width: 480px;
+        margin-top: 1.25rem;
+        justify-self: center;
+    }
 
-  .negocio-foto {
-    max-width: 360px;
-    justify-self: center;
-  }
+    .negocio-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .negocio-foto {
+        max-width: 360px;
+        justify-self: center;
+    }
 }
+
+/* =====================================================
+   RESPONSIVE - TABLETS (768px a 991px)
+===================================================== */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    .web {
+        padding-block: 3rem 2.5rem;
+    }
+
+    .web-titulo {
+        font-size: clamp(2rem, 5vw, 2.6rem);
+    }
+
+    .web .web-grid .consulta {
+        max-width: 100%;
+        margin-top: 1rem;
+    }
+
+    .negocio {
+        padding-block: 2rem 3.5rem;
+    }
+
+    /* Foto y detalle en dos columnas */
+    .negocio-grid {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: start;
+        gap: 2rem;
+    }
+
+    .negocio-foto {
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
+    }
+
+    .negocio-titulo {
+        font-size: 1.75rem;
+    }
+
+    .negocio-lista {
+        grid-template-columns: 1fr;
+    }
+
+    /* Sin justificar: en columnas angostas deja huecos */
+    .negocio-destacado,
+    .negocio-texto {
+        text-align: left;
+    }
+}
+
+/* =====================================================
+   6. RESPONSIVE - TELÉFONOS
+===================================================== */
 
 @media (max-width: 575.98px) {
-  .web .seccion-cabecera,
-  .negocio .seccion-cabecera {
-    justify-content: flex-start;
-    text-align: left;
-  }
 
-  .web .web-titulo {
-    width: 100%;
-    max-width: 24ch;
-    margin-inline: auto;
-    text-align: center;
-    text-align-last: center;
-    hyphens: none;
-    text-wrap: balance;
-  }
+    .web .seccion-cabecera,
+    .negocio .seccion-cabecera {
+        justify-content: flex-start;
+        text-align: left;
+    }
 
-  .web .web-etiquetas {
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 0.35rem;
-    max-width: 100%;
-    overflow-x: auto;
-  }
+    .web .web-titulo {
+        width: 100%;
+        max-width: 24ch;
+        margin-inline: auto;
+        text-align: center;
+        text-align-last: center;
+        hyphens: none;
+        text-wrap: balance;
+    }
 
-  .web .web-etiquetas li {
-    flex: 0 1 auto;
-    padding: 0.2rem 0.55rem;
-    font-size: 0.72rem;
-    white-space: nowrap;
-    text-align: center;
-  }
+    /* Pills centradas únicamente en teléfonos */
+    .web .web-etiquetas {
+        flex-wrap: nowrap;
+        justify-content: center;
+        margin: 0.25rem auto 0.5rem;
+        gap: 0.35rem;
+        max-width: 100%;
+        overflow-x: auto;
+    }
 
-  .negocio-lista {
-    grid-template-columns: 1fr;
-  }
+    .web .web-etiquetas li {
+        flex: 0 1 auto;
+        padding: 0.2rem 0.55rem;
+        font-size: 0.72rem;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .negocio-lista {
+        grid-template-columns: 1fr;
+    }
 }
+
+
+/* =====================================================
+   7. ACCESIBILIDAD
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .web-etiquetas li {
-    animation: none;
-    transition: none;
-  }
+
+    .web-etiquetas li {
+        animation: none;
+        transition: none;
+    }
 }
 
-.web .web-etiquetas {
-    justify-content: center;
-    margin-inline: auto;
+/* Foto centrada respecto al texto, sin deformarse */
+@media (min-width: 768px) {
+
+    .negocio .negocio-grid {
+        align-items: center;
+    }
+
+    .negocio .negocio-foto {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        align-self: center;
+        object-fit: cover;
+    }
 }

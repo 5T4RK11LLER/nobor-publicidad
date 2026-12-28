@@ -22,3 +22,8 @@ import '../components/contact-form/contact-form.css';
 
 import '../styles/services.css';
 import '../pages/about-nobor/about-nobor.css';
+
+import '../pages/contact/contact.css';
+
+import 'leaflet/dist/leaflet.css';
+import '../pages/contact/contact';

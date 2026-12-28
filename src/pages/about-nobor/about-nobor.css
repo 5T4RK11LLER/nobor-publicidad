@@ -292,12 +292,11 @@
 .nobor-cta-campo:focus {
     background-color: #e8dcf4;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.12);
+    box-shadow: none;
 }
 
 .nobor-cta-campo:focus-visible {
-    outline: 2px solid var(--morado, #4c1d95);
-    outline-offset: 2px;
+    outline: none;
 }
 
 
@@ -633,4 +632,9 @@
         animation: none;
         transition: none;
     }
+}
+
+/* Menos espacio entre el navbar y la presentación */
+.nobor-about {
+    padding-top: 2.5rem;
 }

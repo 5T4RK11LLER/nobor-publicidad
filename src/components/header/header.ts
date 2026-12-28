@@ -15,9 +15,41 @@ const menu = document.querySelector<HTMLUListElement>(
 );
 
 if (menu) {
+  marcarSeccionActual(menu); // primero se elige el activo
   iniciarPill(menu);
 }
 
+function marcarSeccionActual(menu: HTMLUListElement): void {
+  const normalizar = (ruta: string): string =>
+    ruta.replace(/index\.html$/, '').replace(/\/?$/, '/');
+
+  const actual = normalizar(window.location.pathname);
+  const enlaces = menu.querySelectorAll<HTMLElement>('.nav-link');
+
+  // Las páginas de servicios pertenecen al botón "Servicios"
+  const esServicio = /\/about-(web|mark|edit)\/$/.test(actual);
+
+  enlaces.forEach((enlace) => {
+    let activo = false;
+
+    if (enlace instanceof HTMLAnchorElement) {
+      // Se ignoran los enlaces que todavía tienen href="#"
+      activo =
+        enlace.getAttribute('href') !== '#' &&
+        normalizar(enlace.pathname) === actual;
+    } else {
+      activo = esServicio && enlace.dataset.bsTarget === '#servPanel';
+    }
+
+    enlace.classList.toggle('active', activo);
+
+    if (activo) {
+      enlace.setAttribute('aria-current', 'page');
+    } else {
+      enlace.removeAttribute('aria-current');
+    }
+  });
+}
 
 // ============================================================================
 // 2. PILL ANIMADA DE NAVEGACIÓN

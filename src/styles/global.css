@@ -1,6 +1,13 @@
 body {
-  background: var(--fondo)!important;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--fondo) !important;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Margen lateral para el contenido, excepto el footer */
+body > :not(footer) {
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+    box-sizing: border-box;
 }
 
 /* Color común de los botones (el "body" les da prioridad) */

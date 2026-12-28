@@ -501,6 +501,19 @@ HEADER / NAVBAR
   }
 }
 
+/* Navbar siempre arriba */
+nav.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--fondo);
+}
+
+/* Los enlaces internos no quedan tapados por la barra */
+html {
+  scroll-padding-top: 110px;
+}
+
 /* ==========================================================================
    FIN DE LA HOJA DE ESTILOS DEL HEADER
    Nota: las media queries se mantienen junto a las reglas originales para
