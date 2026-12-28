@@ -1,0 +1,330 @@
+/* ==========================================================================
+   INICIO: UTILIDADES GENERALES
+   Reglas auxiliares reutilizables fuera de una sección específica.
+   ========================================================================== */
+.junto {
+  white-space: nowrap;
+}
+/* ==========================================================================
+   FIN: UTILIDADES GENERALES
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: SECCIÓN HERO
+   Contenedor principal, título escalonado, resaltado animado y enlace de correo.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .hero y distribución a pantalla completa --- */
+.hero {
+  --resaltado: #d2b0e8;
+  --resaltado-texto: #2e0d3f;
+  padding-block: 3rem;
+}
+
+.hero .container {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 991.98px) {
+  .hero {
+    padding-top: 0.3rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    --alto-navbar: 110px;
+    --alto-marcas: 92px;
+    display: flex;
+    min-height: calc(100vh - var(--alto-navbar) - var(--alto-marcas));
+    min-height: calc(100svh - var(--alto-navbar) - var(--alto-marcas));
+    padding-block: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    --alto-navbar: 92px;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero {
+    --alto-navbar: 110px;
+    --alto-marcas: 130px;
+    display: flex;
+    min-height: calc(100svh - var(--alto-navbar) - var(--alto-marcas));
+    padding-block: 1rem;
+  }
+}
+/* --- FIN: Contenedor .hero --- */
+
+/* --- INICIO: Título y líneas del hero --- */
+.hero-titulo {
+  margin: 0;
+  color: var(--texto);
+  font-size: clamp(1.9rem, 6.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.hero-linea {
+  display: block;
+}
+
+.hero-linea-sangria {
+  padding-left: 2rem;
+}
+
+/* Alineación base del título (nota: el bloque "Izquierda, centro y derecha"
+   sobrescribe el escalonado anterior por orden de cascada) */
+.hero .hero-titulo {
+  width: 100%;
+  text-align: center;
+}
+
+.hero .hero-titulo .hero-linea {
+  padding-left: 0;
+  transform: translateX(-0.5em);
+}
+
+.hero .hero-titulo .hero-linea-sangria {
+  transform: translateX(0.5em);
+}
+
+/* Izquierda, centro y derecha */
+.hero .hero-titulo .hero-linea {
+  transform: none;
+  text-align: left;
+}
+
+.hero .hero-titulo .hero-linea-sangria {
+  text-align: center;
+}
+
+.hero .hero-titulo .hero-linea:last-child {
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .hero-linea-sangria {
+    padding-left: 2.2em;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-titulo {
+    margin-block: auto;
+    font-size: clamp(2rem, min(12.5vw, 8svh), 6rem);
+    line-height: 1.4;
+    margin: 0; /* Sobrescribe margin-block: auto del mismo breakpoint */
+  }
+}
+
+@media (min-width: 375px) and (max-width: 390.98px) and (orientation: portrait) {
+  .hero .hero-titulo {
+    font-size: 11vw;
+    line-height: 1.45;
+  }
+
+  .hero .hero-linea-sangria {
+    padding-left: 0.7em;
+  }
+}
+
+@media (max-width: 374.98px) and (orientation: portrait) {
+  .hero .hero-titulo {
+    font-size: clamp(2rem, min(11.5vw, 7svh), 6rem);
+    line-height: 1.3;
+    margin-top: 3rem;
+  }
+}
+
+@media (min-width: 391px) and (max-width: 430px) and (min-height: 700px) {
+  .hero .hero-titulo {
+    font-size: clamp(2.5rem, min(13.5vw, 8.5svh), 4.5rem);
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero .hero-titulo {
+    margin-block: auto;
+    font-size: clamp(2.5rem, min(6.5vw, 11svh), 6rem);
+    line-height: 1.35;
+  }
+}
+/* --- FIN: Título y líneas del hero --- */
+
+/* --- INICIO: Resaltado y animación (activada desde home.ts) --- */
+.resaltado {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding-inline: 0.1em;
+  color: var(--resaltado-texto);
+}
+
+.resaltado::before {
+  content: "";
+  position: absolute;
+  inset: 0.04em 0;
+  z-index: -1;
+  background: var(--resaltado);
+  clip-path: inset(0 0 0 0 round 0.2em);
+}
+
+/* Estado inicial */
+.hero.preparado .resaltado {
+  color: var(--texto);
+}
+
+.hero.preparado .resaltado::before {
+  clip-path: inset(0 100% 0 0 round 0.2em);
+}
+
+/* Animación */
+.hero.preparado.animar .resaltado {
+  color: var(--resaltado-texto);
+  transition: color 0.6s ease var(--retraso, 0s);
+}
+
+.hero.preparado.animar .resaltado::before {
+  clip-path: inset(0 0 0 0 round 0.2em);
+  transition: clip-path 0.6s ease var(--retraso, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.preparado.animar .resaltado,
+  .hero.preparado.animar .resaltado::before {
+    transition: none;
+  }
+}
+/* --- FIN: Resaltado y animación --- */
+
+/* --- INICIO: Enlace de correo (.hero-correo) --- */
+.hero-correo {
+  display: block;
+  width: fit-content;
+  margin: 3rem 0 0 auto;
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.hero-correo:hover,
+.hero-correo:focus-visible {
+  color: var(--morado);
+}
+
+@media (max-width: 991.98px) {
+  .hero-correo {
+    font-size: 0.5rem;
+    margin: 1rem 0 0 auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-correo {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 374.98px) and (orientation: portrait) {
+  .hero .hero-correo {
+    margin-top: 4rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero .hero-correo {
+    margin-top: 1rem;
+  }
+}
+/* --- FIN: Enlace de correo (.hero-correo) --- */
+
+/* ==========================================================================
+   FIN: SECCIÓN HERO
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: CARRUSEL DE MARCAS
+   Banda continua de logotipos con soporte para movimiento reducido.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .marcas --- */
+.marcas {
+  display: flex;
+  overflow: hidden;
+  padding-block: 1.25rem;
+  background: #2e1a47;
+}
+/* --- FIN: Contenedor .marcas --- */
+
+/* --- INICIO: Pista e imágenes (.marcas-grupo) --- */
+.marcas-grupo {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-around;
+  align-items: center;
+  gap: 4rem;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 2rem;
+  list-style: none;
+  animation: desfile 25s linear infinite;
+}
+
+.marcas-grupo img {
+  display: block;
+  width: 150px;
+  height: 130px;
+  object-fit: contain;
+}
+
+@media (max-width: 767.98px) {
+  .marcas-grupo {
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .marcas-grupo img {
+    width: 72px;
+    height: 52px;
+  }
+}
+
+@media (min-width: 992px) {
+  .marcas .marcas-grupo img {
+    width: 130px;
+    height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcas-grupo {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .marcas-grupo[aria-hidden="true"] {
+    display: none;
+  }
+}
+/* --- FIN: Pista e imágenes (.marcas-grupo) --- */
+
+/* --- INICIO: Keyframes del carrusel --- */
+@keyframes desfile {
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* --- FIN: Keyframes del carrusel --- */
+
+/* ==========================================================================
+   FIN: CARRUSEL DE MARCAS
+   ========================================================================== */

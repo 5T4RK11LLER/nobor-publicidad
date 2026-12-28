@@ -1,0 +1,508 @@
+/*
+===============================================================================
+HEADER / NAVBAR
+===============================================================================
+*/
+
+/* ==========================================================================
+   1. CONTENEDOR PRINCIPAL DE LA NAVBAR
+   Inicio: estructura y dimensiones generales
+   ========================================================================== */
+.site-navbar {
+  --bs-navbar-color: var(--texto);
+  --bs-navbar-hover-color: var(--morado);
+  --bs-navbar-active-color: var(--fondo);
+  --bs-navbar-nav-link-padding-x: 1.25rem;
+  --duracion-pill: 0.35s;
+  padding-block: 1.25rem;
+}
+
+/* ---------- Contenedor interno de la navbar ---------- */
+.site-navbar .container {
+  max-width: 900px;
+}
+
+/* ---------- Marca: logo y nombre ---------- */
+.site-navbar .navbar-brand {
+  padding: 0;
+}
+
+/* ---------- Contenedor tipo píldora del menú ---------- */
+.nav-pill-box {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 2px solid var(--texto);
+  border-radius: 1.5rem;
+}
+
+/* ---------- Enlaces de navegación ---------- */
+.site-navbar .nav-link {
+  padding: 0.4rem 1.25rem;
+  border-radius: 50rem;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+/* ---------- Botón hamburguesa y sus líneas ---------- */
+/* Botón hamburguesa */
+.site-navbar .navbar-toggler {
+  width: 48px;
+  height: 48px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--morado);
+  box-shadow: none;
+}
+
+/* Solo en móvil, para que en escritorio siga oculto */
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-toggler {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+.navbar-toggler .linea {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.navbar-toggler .linea:nth-child(1) { width: 22px; }
+.navbar-toggler .linea:nth-child(2) { width: 12px; }
+.navbar-toggler .linea:nth-child(3) { width: 17px; }
+
+.site-navbar .navbar-toggler:focus-visible {
+  outline: 2px solid var(--morado);
+  outline-offset: 3px;
+}
+
+/* ---------- Estado activo de los enlaces ---------- */
+/* Sin JavaScript: el activo tiene su propio fondo */
+.site-navbar .nav-link.active {
+  color: var(--fondo);
+  background: var(--morado);
+}
+
+/* ---------- Selector y panel de idioma ---------- */
+.lang-box {
+  border-top: 1px solid var(--texto);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.lang-btn {
+  line-height: 1;
+  color: var(--texto);
+  padding: 0.25rem 0.5rem;
+}
+
+/* Escritorio: mismo punto de quiebre que navbar-expand-lg */
+@media (min-width: 992px) {
+  .site-navbar .nav-pill-box {
+    flex-grow: 0;
+    align-items: center;
+    margin-top: 0;
+    padding: 0 0.6rem 0 1.1rem;
+    height: 64px;
+    border-radius: 50rem;
+  }
+
+  .site-navbar .navbar-nav {
+    gap: 1rem;
+    margin-right: 1.25rem;
+  }
+
+  .lang-box {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    margin: 0;
+    padding: 0 0 0 0.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--texto);
+  }
+}
+
+/* ---------- Indicador animado de navegación (pill) ---------- */
+/* Pill animada */
+.navbar-nav.con-pill {
+  position: relative;
+  isolation: isolate;
+}
+
+.navbar-nav.con-pill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border-radius: 50rem;
+  background: var(--morado);
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+
+.navbar-nav.animar::before {
+  transition:
+    transform var(--duracion-pill) ease,
+    width var(--duracion-pill) ease,
+    height var(--duracion-pill) ease;
+}
+
+/* El texto que pierde la pill vuelve a su color */
+.site-navbar .con-pill .nav-link {
+  transition: color 0.2s ease;
+}
+
+/* El texto que la recibe cambia cuando la pill va llegando */
+.site-navbar .con-pill .nav-link.active {
+  color: var(--fondo);
+  background: transparent;
+  transition: color 0.2s ease 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-nav.animar::before,
+  .site-navbar .con-pill .nav-link,
+  .site-navbar .con-pill .nav-link.active {
+    transition: none;
+  }
+}
+
+/* ---------- Botón de idioma: estados e interacción ---------- */
+/* Botón de idioma */
+.lang-btn {
+  font-size: 1.3rem;
+  border: 0;
+  transition: color 0.35s ease;
+}
+
+.site-navbar .lang-btn:hover,
+.site-navbar .lang-btn:focus-visible,
+.site-navbar .lang-btn:active,
+.site-navbar .lang-btn[aria-expanded="true"] {
+  color: var(--morado);
+  background-color: transparent;
+}
+
+/* ---------- Paneles desplegables ---------- */
+/* Extensión de la barra */
+.nav-pill-box {
+  overflow: hidden;
+}
+
+.lang-panel {
+  background: color-mix(in srgb, var(--morado) 8%, var(--fondo));
+}
+
+.lang-list {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  list-style: none;
+}
+
+.lang-option {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+}
+
+.lang-option i {
+  display: inline-block;
+  margin-right: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.lang-option:hover,
+.lang-option[aria-current="true"] {
+  color: var(--morado);
+}
+
+.lang-option[aria-current="true"] {
+  font-weight: 500;
+}
+
+.lang-option:hover i {
+  transform: translateX(4px);
+}
+
+@media (min-width: 992px) {
+  /* Barra anclada arriba: el panel se despliega sin moverla */
+  .site-navbar {
+    position: relative;
+    z-index: 1000;
+    align-items: flex-start;
+    height: calc(70px + 2.5rem);
+  }
+
+  .site-navbar > .container {
+    align-items: flex-start;
+    height: 70px;
+  }
+
+  .site-navbar .nav-pill-box {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    margin-top: 3px;
+    padding: 0;
+    border-radius: 32px;
+    background: var(--fondo);
+  }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 0.6rem 0 1.1rem;
+  }
+}
+
+/* Logo y nombre de la agencia */
+.site-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--texto);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.site-navbar .navbar-brand:hover,
+.site-navbar .navbar-brand:focus-visible {
+  color: var(--morado);
+}
+
+/* Espacio entre el icono y el nombre */
+.site-navbar .navbar-brand {
+  gap: 0.7rem;
+  margin-right: 0;
+}
+
+/* Espacio entre la marca y la barra */
+@media (min-width: 992px) {
+  .site-navbar > .container {
+    max-width: 1140px;
+    column-gap: 1rem;
+  }
+}
+
+/* ---------- Acceso directo a contacto ---------- */
+/* Contacto fuera del menú (solo móvil) */
+.contact-pill {
+  margin-left: auto;
+  margin-right: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 50rem;
+  background: var(--morado);
+  color: var(--fondo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact-pill:hover,
+.contact-pill:focus-visible {
+  background: #000;
+  color: var(--fondo);
+}
+
+/* Pantallas pequeñas: marca más compacta para que todo quepa */
+@media (max-width: 575.98px) {
+  .site-navbar .navbar-brand {
+    gap: 0.5rem;
+  }
+
+  .site-navbar .navbar-brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .site-navbar .brand-name {
+    font-size: 1.4rem;
+  }
+}
+
+/* ---------- Opciones del panel de Servicios ---------- */
+/* Opciones de Servicios */
+.serv-option {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.serv-option i {
+  display: inline-block;
+  margin-right: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.serv-option:hover,
+.serv-option:focus-visible {
+  color: var(--morado);
+}
+
+.serv-option:hover i {
+  transform: translateX(4px);
+}
+
+/* La flecha de Servicios gira al abrir */
+.nav-link .bi-chevron-down {
+  display: inline-block;
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.nav-link[aria-expanded="true"] .bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* Panel de Servicios en móvil */
+@media (max-width: 991.98px) {
+  #servPanel {
+    border-radius: 1rem;
+  }
+
+  #servPanel .lang-list {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+}
+
+/* Espacio debajo del panel de Servicios en móvil */
+@media (max-width: 991.98px) {
+  #servPanel {
+    background: transparent;
+  }
+
+  #servPanel .lang-list {
+    margin: 0.3rem 0 0.5rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--morado) 8%, var(--fondo));
+  }
+}
+
+/* Servicios en móvil: texto a la izquierda e icono al final */
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-nav button.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Flechas de los enlaces */
+.site-navbar .navbar-nav .nav-link i {
+  margin-left: 0.35rem;
+}
+
+/* En móvil, el icono va al extremo derecho */
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-nav a.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Escritorios angostos: menos separación para que todo quepa */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-navbar {
+    --bs-navbar-nav-link-padding-x: 0.6rem;
+  }
+
+  .site-navbar .nav-link {
+    font-size: 0.95rem;
+  }
+
+  .site-navbar .navbar-nav {
+    gap: 0.25rem;
+    margin-right: 0.5rem;
+  }
+
+  .site-navbar > .container {
+    column-gap: 1rem;
+  }
+}
+
+/* Flecha del botón de idioma */
+.site-navbar .lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lang-btn .bi-chevron-down {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.lang-btn[aria-expanded="true"] .bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+
+
+/* Botón de idioma en móvil */
+@media (max-width: 991.98px) {
+  .site-navbar .lang-box .lang-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0.4rem 1.25rem;
+    border-radius: 50rem;
+  }
+
+  /* Pill mientras se presiona o está abierto */
+  .site-navbar .lang-box .lang-btn:active,
+  .site-navbar .lang-box .lang-btn[aria-expanded="true"] {
+    color: var(--fondo);
+    background-color: var(--morado);
+  }
+
+  /* Espacio antes de las opciones */
+  #langPanel {
+    margin-top: 0.5rem;
+    border-radius: 1rem;
+  }
+}
+
+/* Menú móvil por encima del contenido */
+@media (max-width: 991.98px) {
+  .site-navbar {
+    z-index: 1000;
+  }
+
+  .site-navbar .nav-pill-box {
+    position: absolute;
+    top: calc(100% - 0.75rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    margin-top: 0;
+    background: var(--fondo);
+  }
+
+  /* Si el menú es más alto que la pantalla, se puede desplazar */
+  .site-navbar .nav-pill-box:not(.collapsing) {
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   FIN DE LA HOJA DE ESTILOS DEL HEADER
+   Nota: las media queries se mantienen junto a las reglas originales para
+   conservar exactamente los mismos puntos de quiebre y prioridades CSS.
+   ========================================================================== */

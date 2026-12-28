@@ -27,5 +27,10 @@
     "webpack-cli": "^8.0.0",
     "webpack-dev-server": "^6.4.1",
     "webpack-merge": "^6.0.1"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^6.0.1",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2"
   }
 }

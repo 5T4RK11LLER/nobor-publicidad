@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg site-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <img src="/logo/light-icon.png" alt="Inicio" width="70" height="70">
+    </a>
+
+    <a class="contact-pill d-lg-none" href="#">Contacto</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Abrir menú">
+      <span class="linea"></span>
+      <span class="linea"></span>
+      <span class="linea"></span>
+    </button>
+
+    <div class="collapse navbar-collapse nav-pill-box" id="navbarSupportedContent">
+      <div class="nav-row">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <button class="nav-link active" type="button" data-bs-toggle="collapse" data-bs-target="#servPanel" aria-controls="servPanel" aria-expanded="false">
+              Servicios <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Nuestro trabajo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Sobre nosotros <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </li>
+        </ul>
+        <div class="lang-box">
+          <button class="btn lang-btn" type="button" data-bs-toggle="collapse" data-bs-target="#langPanel" aria-controls="langPanel" aria-expanded="false" aria-label="Cambiar idioma">
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="navPanels">
+        <div class="collapse lang-panel" id="servPanel" data-bs-parent="#navPanels">
+          <ul class="lang-list flex-wrap">
+            <li><a class="serv-option" href="#"><i class="bi bi-arrow-right" aria-hidden="true"></i>Diseño web</a></li>
+            <li><a class="serv-option" href="#"><i class="bi bi-arrow-right" aria-hidden="true"></i>Branding</a></li>
+            <li><a class="serv-option" href="#"><i class="bi bi-arrow-right" aria-hidden="true"></i>Marketing</a></li>
+          </ul>
+        </div>
+
+        <div class="collapse lang-panel" id="langPanel" data-bs-parent="#navPanels">
+          <ul class="lang-list">
+            <li><button class="lang-option" type="button" lang="es" aria-current="true"><i class="bi bi-arrow-right" aria-hidden="true"></i>Español</button></li>
+            <li><button class="lang-option" type="button" lang="en"><i class="bi bi-arrow-right" aria-hidden="true"></i>English</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

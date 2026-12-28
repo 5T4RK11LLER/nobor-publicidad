@@ -1,4 +1,5 @@
 const path = require('path');
+const fs = require('fs');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -12,16 +13,39 @@ const pages = [
   { name: 'contact', filename: 'contact/index.html', template: 'src/pages/contact/index.html' },
 ];
 
+const resolve = (p) => path.resolve(__dirname, p);
+const read = (p) => fs.readFileSync(resolve(p), 'utf8');
+
+const headerPath = 'src/components/header/header.html';
+const footerPath = 'src/components/footer/footer.html';
+
+// Se leen de nuevo en cada compilación
+function renderPageTemplate(templatePath) {
+  return read(templatePath)
+    .replace('<!-- header -->', () => read(headerPath))
+    .replace('<!-- footer -->', () => read(footerPath));
+}
+
+// Le dice a Webpack qué HTML debe vigilar
+const watchHtmlPlugin = {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap('WatchHtml', (compilation) => {
+      [headerPath, footerPath, ...pages.map((p) => p.template)]
+        .forEach((file) => compilation.fileDependencies.add(resolve(file)));
+    });
+  },
+};
+
 module.exports = (env, argv) => {
   const isProd = argv.mode === 'production';
 
   return {
     entry: {
-      main: path.resolve(__dirname, 'src/ts/main.ts'),
+      main: resolve('src/ts/main.ts'),
     },
     output: {
       filename: 'js/[name].[contenthash].js',
-      path: path.resolve(__dirname, 'dist'),
+      path: resolve('dist'),
       publicPath: 'auto',
       clean: true,
     },
@@ -46,6 +70,12 @@ module.exports = (env, argv) => {
         },
         {
           test: /\.html$/i,
+          include: resolve('src/components'),
+          type: 'asset/source',
+        },
+        {
+          test: /\.html$/i,
+          exclude: resolve('src/components'),
           loader: 'html-loader',
         },
         {
@@ -61,19 +91,21 @@ module.exports = (env, argv) => {
       ],
     },
     plugins: [
+      watchHtmlPlugin,
       ...pages.map(
         (page) =>
           new HtmlWebpackPlugin({
-            template: path.resolve(__dirname, page.template),
             filename: page.filename,
             chunks: ['main'],
+            cache: false,
+            templateContent: () => renderPageTemplate(page.template),
           })
       ),
       new CopyWebpackPlugin({
         patterns: [
           {
-            from: path.resolve(__dirname, 'public'),
-            to: path.resolve(__dirname, 'dist'),
+            from: resolve('public'),
+            to: resolve('dist'),
             noErrorOnMissing: true,
           },
         ],
@@ -83,7 +115,8 @@ module.exports = (env, argv) => {
         : []),
     ],
     devServer: {
-      static: { directory: path.resolve(__dirname, 'dist') },
+      static: { directory: resolve('public') },
+      watchFiles: ['src/**/*.html'],
       port: 3000,
       open: true,
       hot: true,
