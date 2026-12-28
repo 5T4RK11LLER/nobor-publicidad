@@ -1,36 +1,118 @@
 /* ==========================================================================
    INICIO: UTILIDADES GENERALES
-   Reglas auxiliares reutilizables fuera de una sección específica.
+   Reglas auxiliares y animaciones de flechas en enlaces/botones.
    ========================================================================== */
+
+/* --- INICIO: Utilidades de texto (.junto) --- */
 .junto {
   white-space: nowrap;
 }
+/* --- FIN: Utilidades de texto --- */
+
+/* --- INICIO: Flechas en enlaces y botones (.bi-arrow-right) --- */
+a .bi-arrow-right,
+button .bi-arrow-right {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+a:hover .bi-arrow-right,
+a:focus-visible .bi-arrow-right,
+button:hover .bi-arrow-right {
+  transform: translateX(4px);
+}
+/* --- FIN: Flechas en enlaces y botones --- */
+
 /* ==========================================================================
    FIN: UTILIDADES GENERALES
    ========================================================================== */
 
 
 /* ==========================================================================
-   INICIO: SECCIÓN HERO
-   Contenedor principal, título escalonado, resaltado animado y enlace de correo.
+   INICIO: CABECERAS DE SECCIÓN COMPARTIDAS (.seccion-cabecera / .seccion-boton)
+   Botón píldora reutilizado en Servicios, Proyectos y FAQ.
    ========================================================================== */
 
-/* --- INICIO: Contenedor .hero y distribución a pantalla completa --- */
+/* --- INICIO: Contenedor de cabecera --- */
+.seccion-cabecera {
+  display: flex;
+  margin: 0 0 2.5rem;
+}
+
+.seccion-cabecera--derecha {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .seccion-cabecera,
+  .seccion-cabecera--derecha {
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+}
+/* --- FIN: Contenedor de cabecera --- */
+
+/* --- INICIO: Botón de sección (.seccion-boton) --- */
+.seccion-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 100px;
+  background: #2e1a47;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.seccion-boton:hover {
+  background: #422666;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 26, 71, 0.2);
+}
+
+.seccion-boton:focus-visible {
+  outline: 3px solid #d2b0e8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .seccion-boton {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seccion-boton {
+    transition: none !important;
+  }
+}
+/* --- FIN: Botón de sección --- */
+
+/* ==========================================================================
+   FIN: CABECERAS DE SECCIÓN COMPARTIDAS
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: SECCIÓN HERO (.hero)
+   Contenedor principal, título escalonado, resaltado animado y correo.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .hero --- */
 .hero {
   --resaltado: #d2b0e8;
   --resaltado-texto: #2e0d3f;
-  padding-block: 3rem;
+  padding-block: 0.3rem 3rem;
 }
 
 .hero .container {
   display: flex;
   flex-direction: column;
-}
-
-@media (max-width: 991.98px) {
-  .hero {
-    padding-top: 0.3rem;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -62,7 +144,8 @@
 /* --- FIN: Contenedor .hero --- */
 
 /* --- INICIO: Título y líneas del hero --- */
-.hero-titulo {
+.hero .hero-titulo {
+  width: 100%;
   margin: 0;
   color: var(--texto);
   font-size: clamp(1.9rem, 6.5vw, 5rem);
@@ -72,76 +155,42 @@
 
 .hero-linea {
   display: block;
-}
-
-.hero-linea-sangria {
-  padding-left: 2rem;
-}
-
-/* Alineación base del título (nota: el bloque "Izquierda, centro y derecha"
-   sobrescribe el escalonado anterior por orden de cascada) */
-.hero .hero-titulo {
-  width: 100%;
-  text-align: center;
-}
-
-.hero .hero-titulo .hero-linea {
-  padding-left: 0;
-  transform: translateX(-0.5em);
-}
-
-.hero .hero-titulo .hero-linea-sangria {
-  transform: translateX(0.5em);
-}
-
-/* Izquierda, centro y derecha */
-.hero .hero-titulo .hero-linea {
-  transform: none;
   text-align: left;
 }
 
-.hero .hero-titulo .hero-linea-sangria {
+.hero-linea-sangria {
   text-align: center;
 }
 
-.hero .hero-titulo .hero-linea:last-child {
+.hero-linea:last-child {
   text-align: right;
 }
 
-@media (min-width: 768px) {
-  .hero-linea-sangria {
-    padding-left: 2.2em;
-  }
-}
-
 @media (max-width: 767.98px) {
-  .hero-titulo {
-    margin-block: auto;
+  .hero .hero-titulo {
     font-size: clamp(2rem, min(12.5vw, 8svh), 6rem);
     line-height: 1.4;
-    margin: 0; /* Sobrescribe margin-block: auto del mismo breakpoint */
   }
 }
 
+/* iPhone 12, 13 y 14 */
 @media (min-width: 375px) and (max-width: 390.98px) and (orientation: portrait) {
   .hero .hero-titulo {
     font-size: 11vw;
     line-height: 1.45;
   }
-
-  .hero .hero-linea-sangria {
-    padding-left: 0.7em;
-  }
 }
 
+/* Galaxy S22 y similares */
 @media (max-width: 374.98px) and (orientation: portrait) {
   .hero .hero-titulo {
+    margin-top: 3rem;
     font-size: clamp(2rem, min(11.5vw, 7svh), 6rem);
     line-height: 1.3;
-    margin-top: 3rem;
   }
 }
 
+/* Xiaomi 12 y similares */
 @media (min-width: 391px) and (max-width: 430px) and (min-height: 700px) {
   .hero .hero-titulo {
     font-size: clamp(2.5rem, min(13.5vw, 8.5svh), 4.5rem);
@@ -153,7 +202,6 @@
   .hero .hero-titulo {
     margin-block: auto;
     font-size: clamp(2.5rem, min(6.5vw, 11svh), 6rem);
-    line-height: 1.35;
   }
 }
 /* --- FIN: Título y líneas del hero --- */
@@ -176,7 +224,6 @@
   clip-path: inset(0 0 0 0 round 0.2em);
 }
 
-/* Estado inicial */
 .hero.preparado .resaltado {
   color: var(--texto);
 }
@@ -185,7 +232,6 @@
   clip-path: inset(0 100% 0 0 round 0.2em);
 }
 
-/* Animación */
 .hero.preparado.animar .resaltado {
   color: var(--resaltado-texto);
   transition: color 0.6s ease var(--retraso, 0s);
@@ -204,11 +250,11 @@
 }
 /* --- FIN: Resaltado y animación --- */
 
-/* --- INICIO: Enlace de correo (.hero-correo) --- */
+/* --- INICIO: Correo del hero (.hero-correo) --- */
 .hero-correo {
   display: block;
   width: fit-content;
-  margin: 3rem 0 0 auto;
+  margin: 1rem 0 0 auto;
   color: var(--texto);
   font-size: 0.9rem;
   font-weight: 800;
@@ -222,7 +268,6 @@
 @media (max-width: 991.98px) {
   .hero-correo {
     font-size: 0.5rem;
-    margin: 1rem 0 0 auto;
   }
 }
 
@@ -233,17 +278,11 @@
 }
 
 @media (max-width: 374.98px) and (orientation: portrait) {
-  .hero .hero-correo {
+  .hero-correo {
     margin-top: 4rem;
   }
 }
-
-@media (min-width: 992px) {
-  .hero .hero-correo {
-    margin-top: 1rem;
-  }
-}
-/* --- FIN: Enlace de correo (.hero-correo) --- */
+/* --- FIN: Correo del hero --- */
 
 /* ==========================================================================
    FIN: SECCIÓN HERO
@@ -251,7 +290,7 @@
 
 
 /* ==========================================================================
-   INICIO: CARRUSEL DE MARCAS
+   INICIO: CARRUSEL DE MARCAS (.marcas)
    Banda continua de logotipos con soporte para movimiento reducido.
    ========================================================================== */
 
@@ -315,7 +354,7 @@
     display: none;
   }
 }
-/* --- FIN: Pista e imágenes (.marcas-grupo) --- */
+/* --- FIN: Pista e imágenes --- */
 
 /* --- INICIO: Keyframes del carrusel --- */
 @keyframes desfile {
@@ -327,4 +366,529 @@
 
 /* ==========================================================================
    FIN: CARRUSEL DE MARCAS
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: SECCIÓN SERVICIOS / EQUIPO (.equipo)
+   Tarjetas de servicios, textos, imagen y botón de información.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .equipo --- */
+.equipo {
+  padding-block: 2rem 0;
+}
+
+@media (max-width: 767.98px) {
+  .equipo .seccion-cabecera {
+    justify-content: flex-start;
+  }
+}
+/* --- FIN: Contenedor .equipo --- */
+
+/* --- INICIO: Tarjetas (.equipo-card) --- */
+.equipo-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem 2rem;
+  border-radius: 0.9rem;
+  background: #d2c7df;
+  color: var(--texto);
+}
+
+.equipo .equipo-card:last-child {
+  margin-bottom: 0;
+}
+
+.equipo-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+}
+
+.equipo-card h3 {
+  font-weight: 800;
+}
+
+.equipo-card p {
+  max-width: 45ch;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767.98px) {
+  .equipo-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+
+  .equipo .equipo-card {
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem;
+    text-align: left;
+  }
+
+  .equipo .equipo-card img {
+    display: none;
+  }
+}
+/* --- FIN: Tarjetas (.equipo-card) --- */
+
+/* --- INICIO: Botón de tarjeta (.equipo-boton) --- */
+.equipo-boton {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--texto);
+  border-radius: 0.5rem;
+  color: var(--texto);
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.equipo-boton:hover,
+.equipo-boton:focus-visible {
+  border-color: var(--morado);
+  background: var(--morado);
+  color: var(--fondo);
+}
+
+@media (max-width: 767.98px) {
+  .equipo .equipo-card .equipo-boton {
+    justify-self: end;
+    gap: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+/* --- FIN: Botón de tarjeta --- */
+
+/* ==========================================================================
+   FIN: SECCIÓN SERVICIOS / EQUIPO
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: SECCIÓN TRABAJOS / PROYECTOS (.proyectos-seccion)
+   Cabecera, contenedor del carrusel, flechas y tarjetas con enfoque móvil.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor general de la sección --- */
+.proyectos-seccion {
+  padding-block: 2rem 4rem;
+  background: #e8eaf2;
+  overflow: hidden;
+}
+
+.proyectos-header {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+.proyectos-seccion .seccion-cabecera.proyectos-header {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .proyectos-seccion {
+    padding-block: 2.5rem;
+  }
+
+  .proyectos-seccion .proyectos-header {
+    padding-inline: 1rem;
+  }
+}
+/* --- FIN: Contenedor general de la sección --- */
+
+/* --- INICIO: Contenedor del carrusel y flechas (.proyectos-nav) --- */
+.proyectos-carrusel-contenedor {
+  position: relative;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 4rem;
+}
+
+.proyectos-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: #2e1a47;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+}
+
+.proyectos-nav svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.proyectos-nav--prev {
+  left: 1rem;
+}
+
+.proyectos-nav--next {
+  right: 1rem;
+}
+
+.proyectos-nav:hover:not(:disabled) {
+  background: #d2b0e8;
+  color: #2e0d3f;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.proyectos-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.proyectos-nav:focus-visible {
+  outline: 3px solid #2e1a47;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .proyectos-carrusel-contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 0.75rem;
+    padding-inline: 0;
+  }
+
+  .proyectos-carrusel-contenedor .proyectos-nav {
+    position: static;
+    display: flex;
+    transform: none;
+  }
+
+  .proyectos-carrusel-contenedor .proyectos-nav:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .proyectos-carrusel-contenedor .proyectos-nav--next {
+    margin-right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proyectos-nav {
+    transition: none !important;
+  }
+}
+/* --- FIN: Contenedor del carrusel y flechas --- */
+
+/* --- INICIO: Pista y tarjetas (.proyectos-pista / .proyecto-tarjeta) --- */
+.proyectos-pista-wrapper {
+  overflow: hidden;
+  padding-block: 0.5rem;
+}
+
+.proyectos-pista {
+  display: flex;
+  gap: 1.5rem;
+  scroll-behavior: smooth;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.proyecto-tarjeta {
+  flex: 0 0 calc(25% - 1.125rem);
+  min-width: 240px;
+  scroll-snap-align: start;
+}
+
+.proyecto-imagen-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.proyecto-imagen-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.proyecto-tarjeta:hover .proyecto-imagen-wrapper {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 1200px) {
+  .proyecto-tarjeta {
+    flex: 0 0 calc(33.333% - 1rem);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .proyecto-tarjeta {
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .proyecto-tarjeta {
+    flex: 0 0 78%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .proyectos-pista-wrapper {
+    order: -1;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    padding-block: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .proyectos-pista-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .proyectos-pista {
+    gap: 1rem;
+  }
+
+  .proyectos-pista::before,
+  .proyectos-pista::after {
+    content: "";
+    flex: 0 0 calc(15% - 1rem);
+  }
+
+  .proyectos-pista .proyecto-tarjeta {
+    flex: 0 0 70%;
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+
+  .proyectos-pista .proyecto-tarjeta .proyecto-imagen-wrapper {
+    filter: blur(2.5px);
+    transform: scale(0.88);
+    opacity: 0.55;
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.7s ease,
+      filter 0.7s ease,
+      box-shadow 0.7s ease;
+  }
+
+  .proyectos-pista .proyecto-tarjeta.activa .proyecto-imagen-wrapper {
+    filter: blur(0);
+    transform: translateY(-6px) scale(1);
+    opacity: 1;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proyectos-pista,
+  .proyecto-imagen-wrapper,
+  .proyectos-pista .proyecto-tarjeta .proyecto-imagen-wrapper {
+    transition: none !important;
+  }
+
+  .proyecto-tarjeta:hover .proyecto-imagen-wrapper {
+    transform: none;
+  }
+}
+/* --- FIN: Pista y tarjetas --- */
+
+/* ==========================================================================
+   FIN: SECCIÓN TRABAJOS / PROYECTOS
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: PREGUNTAS FRECUENTES (.faq)
+   Acordeón con indicador rotatorio y ajustes móviles.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .faq --- */
+.faq {
+  padding-block: 2rem 4rem;
+}
+
+.faq-item {
+  border-bottom: 1px solid #a9a6b8;
+}
+
+.faq-item p {
+  max-width: 70ch;
+  margin: 0;
+  padding-block: 0.5rem 1.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .faq {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .faq .seccion-cabecera {
+    justify-content: flex-start;
+  }
+}
+/* --- FIN: Contenedor .faq --- */
+
+/* --- INICIO: Botón de pregunta (.faq-pregunta) --- */
+.faq-pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.75rem 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  font-weight: 800;
+  text-align: left;
+}
+
+.faq-pregunta::after {
+  content: "↓";
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #533566;
+  color: #fff;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: center;
+  transform: rotate(180deg);
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+
+.faq-pregunta.collapsed::after {
+  transform: rotate(0);
+}
+
+.faq-pregunta:hover::after {
+  background: var(--morado);
+}
+
+@media (max-width: 767.98px) {
+  .faq-pregunta {
+    padding-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+/* --- FIN: Botón de pregunta --- */
+
+/* ==========================================================================
+   FIN: PREGUNTAS FRECUENTES
+   ========================================================================== */
+
+/* ==========================================================================
+   INICIO: SECCIÓN SOBRE NOSOTROS (.sobre-nosotros)
+   Párrafo editorial alineado a la derecha con subrayado animado.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .sobre-nosotros --- */
+.sobre-nosotros {
+  --resaltado: #d2b0e8;
+  --resaltado-texto: #2e0d3f;
+  padding-block: 3.5rem 4.5rem;
+}
+
+.sobre-nosotros .seccion-cabecera {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .sobre-nosotros {
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  /* Mantiene el botón a la derecha incluso si reglas genéricas lo centran */
+  .sobre-nosotros .seccion-cabecera,
+  .sobre-nosotros .seccion-cabecera--derecha {
+    justify-content: flex-end;
+  }
+}
+/* --- FIN: Contenedor .sobre-nosotros --- */
+
+/* --- INICIO: Texto y cierre alineado a la derecha --- */
+.sobre-nosotros-texto {
+  margin: 0;
+  color: var(--texto);
+  font-size: clamp(1.05rem, 2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 2.15;
+  text-align: right;
+}
+
+.sobre-nosotros-cierre {
+  display: block;
+  text-align: right;
+}
+
+@media (max-width: 767.98px) {
+  .sobre-nosotros-texto {
+    font-size: 0.95rem;
+    line-height: 1.95;
+    text-align: right;
+  }
+
+  .sobre-nosotros-cierre {
+    text-align: right;
+  }
+}
+/* --- FIN: Texto y cierre alineado a la derecha --- */
+
+/* --- INICIO: Resaltado animado en .sobre-nosotros --- */
+.sobre-nosotros.preparado .resaltado {
+  color: var(--texto);
+}
+
+.sobre-nosotros.preparado .resaltado::before {
+  clip-path: inset(0 100% 0 0 round 0.2em);
+}
+
+.sobre-nosotros.preparado.animar .resaltado {
+  color: var(--resaltado-texto);
+  transition: color 0.6s ease var(--retraso, 0s);
+}
+
+.sobre-nosotros.preparado.animar .resaltado::before {
+  clip-path: inset(0 0 0 0 round 0.2em);
+  transition: clip-path 0.6s ease var(--retraso, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre-nosotros.preparado.animar .resaltado,
+  .sobre-nosotros.preparado.animar .resaltado::before {
+    transition: none;
+  }
+}
+/* --- FIN: Resaltado animado en .sobre-nosotros --- */
+
+/* ==========================================================================
+   FIN: SECCIÓN SOBRE NOSOTROS
    ========================================================================== */

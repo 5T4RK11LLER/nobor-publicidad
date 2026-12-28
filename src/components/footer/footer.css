@@ -1,0 +1,313 @@
+/* ==========================================================================
+   INICIO: CONTENEDOR PRINCIPAL DEL FOOTER (.site-footer)
+   Estilos base, variables, enlaces generales y accesibilidad de movimiento.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .site-footer --- */
+.site-footer {
+  --footer-fondo: #2e1a47;
+  padding-block: 4rem 2rem;
+  background: var(--footer-fondo);
+  color: var(--fondo);
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  .site-footer {
+    padding-block: 3rem 1.5rem;
+  }
+}
+/* --- FIN: Contenedor .site-footer --- */
+
+/* --- INICIO: Enlaces base (.site-footer a) --- */
+.site-footer a {
+  color: var(--fondo);
+  text-decoration: none;
+  transition: color 0.3s, background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.site-footer a:hover {
+  opacity: 1; /* Sobrescribe el opacity: 0.75 anterior */
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--fondo);
+  outline-offset: 3px;
+}
+/* --- FIN: Enlaces base (.site-footer a) --- */
+
+/* --- INICIO: Preferencia de movimiento reducido --- */
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a,
+  .site-footer a::after,
+  .site-footer i,
+  .site-footer img {
+    transition: none;
+  }
+}
+/* --- FIN: Preferencia de movimiento reducido --- */
+
+/* ==========================================================================
+   FIN: CONTENEDOR PRINCIPAL DEL FOOTER
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: TÍTULO DEL FOOTER (.footer-titulo)
+   Encabezado principal de la sección de cierre.
+   ========================================================================== */
+.footer-titulo {
+  margin-bottom: 3rem;
+  font-size: clamp(2.25rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+@media (max-width: 767.98px) {
+  .footer-titulo {
+    margin-bottom: 2rem;
+  }
+
+  /* Móvil: título más grande y compacto */
+  .site-footer .footer-titulo {
+    margin-bottom: 2rem;
+    font-size: clamp(3rem, 15vw, 5.5rem);
+    line-height: 1.05;
+  }
+}
+/* ==========================================================================
+   FIN: TÍTULO DEL FOOTER
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: DATOS DE CONTACTO (.footer-datos)
+   Lista de 3 columnas con distribución adaptativa y subrayado animado.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .footer-datos y orden en móvil --- */
+.footer-datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+
+@media (max-width: 767.98px) {
+  .footer-datos {
+    grid-template-columns: 1fr;
+  }
+
+  /* Móvil: una fila con correo en el centro (sobrescribe el flex anterior) */
+  .site-footer .footer-datos {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.6rem, 2.5vw, 0.8rem);
+  }
+
+  .footer-datos li:nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .footer-datos li:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-datos li:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+/* --- FIN: Contenedor .footer-datos --- */
+
+/* --- INICIO: Enlaces de contacto y subrayado lila --- */
+.footer-datos a {
+  position: relative;
+  display: inline-block;
+}
+
+.site-footer .footer-subrayado {
+  text-decoration: none; /* Reemplaza underline por ::after animado */
+}
+
+.footer-datos a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  background: #d2b0e8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.footer-datos .footer-subrayado::after {
+  height: 1px;
+  transform: scaleX(1);
+}
+
+.site-footer .footer-datos a:hover,
+.site-footer .footer-datos a:focus-visible {
+  color: #d2b0e8;
+  transform: translateY(-4px);
+}
+
+.footer-datos a:hover::after,
+.footer-datos a:focus-visible::after {
+  height: 2px;
+  transform: scaleX(1);
+}
+/* --- FIN: Enlaces de contacto y subrayado lila --- */
+
+/* ==========================================================================
+   FIN: DATOS DE CONTACTO
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: BOTÓN DEL FOOTER (.footer-boton)
+   Botón principal con estilos base, versión móvil y estado hover.
+   ========================================================================== */
+.site-footer .footer-boton {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.9rem;
+  background: var(--fondo);
+  color: #000;
+}
+
+/* Hover discreto (es el que aplica finalmente por orden de cascada) */
+.site-footer .footer-boton:hover,
+.site-footer .footer-boton:focus-visible {
+  background: #d2b0e8;
+  color: #2e0d3f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 767.98px) {
+  .site-footer .footer-boton {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+/* ==========================================================================
+   FIN: BOTÓN DEL FOOTER
+   ========================================================================== */
+
+
+/* ==========================================================================
+   INICIO: ZONA LEGAL Y LOGO (.footer-legal)
+   Distribución de enlaces legales, logotipo central y flechas animadas.
+   ========================================================================== */
+
+/* --- INICIO: Contenedor .footer-legal --- */
+.footer-legal {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 767.98px) {
+  /* Móvil: mantiene la misma composición que escritorio */
+  .site-footer .footer-legal {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    font-size: 0.65rem;
+  }
+}
+/* --- FIN: Contenedor .footer-legal --- */
+
+/* --- INICIO: Logo (.footer-logo) --- */
+@media (max-width: 767.98px) {
+  .site-footer .footer-logo {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .site-footer .footer-logo img {
+    width: 52px;
+    height: 52px;
+  }
+}
+/* --- FIN: Logo (.footer-logo) --- */
+
+/* --- INICIO: Enlaces legales (.footer-privacidad y .footer-terminos) --- */
+.footer-privacidad,
+.footer-terminos {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-privacidad {
+  justify-self: end;
+}
+
+.footer-terminos {
+  justify-self: start;
+}
+
+.footer-privacidad::after,
+.footer-terminos::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  background: #d2b0e8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.site-footer .footer-legal > a:not(.footer-logo):hover {
+  color: #d2b0e8;
+  transform: translateY(-4px);
+}
+
+.footer-privacidad:hover::after,
+.footer-terminos:hover::after {
+  height: 2px;
+  transform: scaleX(1);
+}
+
+@media (max-width: 767.98px) {
+  .site-footer .footer-privacidad {
+    justify-self: end;
+  }
+
+  .site-footer .footer-terminos {
+    justify-self: start;
+  }
+}
+/* --- FIN: Enlaces legales --- */
+
+/* --- INICIO: Iconos / flechas (.footer-legal i) --- */
+.footer-legal i {
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.footer-legal a:hover i {
+  transform: translateX(8px);
+}
+/* --- FIN: Iconos / flechas --- */
+
+/* ==========================================================================
+   FIN: ZONA LEGAL Y LOGO
+   ========================================================================== */
