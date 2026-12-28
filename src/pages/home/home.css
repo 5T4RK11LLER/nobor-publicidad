@@ -892,3 +892,29 @@ button:hover .bi-arrow-right {
 /* ==========================================================================
    FIN: SECCIÓN SOBRE NOSOTROS
    ========================================================================== */
+
+   /* ==========================================================================
+   INICIO: ANCHO COMPLETO DE TEXTOS EN ESCRITORIO
+   Permite que las respuestas de FAQ y textos de tarjetas aprovechen todo el
+   ancho del contenedor en pantallas grandes.
+   ========================================================================== */
+
+/* --- INICIO: Respuestas de Preguntas frecuentes (.faq-item p) --- */
+@media (min-width: 992px) {
+  .faq-item p {
+    max-width: none;
+  }
+}
+/* --- FIN: Respuestas de Preguntas frecuentes --- */
+
+/* --- INICIO: Descripciones en tarjetas de servicios (.equipo-card p) --- */
+@media (min-width: 992px) {
+  .equipo-card p {
+    max-width: none;
+  }
+}
+/* --- FIN: Descripciones en tarjetas de servicios --- */
+
+/* ==========================================================================
+   FIN: ANCHO COMPLETO DE TEXTOS EN ESCRITORIO
+   ========================================================================== */
