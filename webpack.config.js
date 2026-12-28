@@ -20,10 +20,14 @@ const headerPath = 'src/components/header/header.html';
 const footerPath = 'src/components/footer/footer.html';
 
 // Se leen de nuevo en cada compilación
-function renderPageTemplate(templatePath) {
+function renderPageTemplate(templatePath, filename) {
+  // La home está en la raíz; las demás páginas, una carpeta más adentro
+  const base = filename.includes('/') ? '../' : './';
+
   return read(templatePath)
     .replace('<!-- header -->', () => read(headerPath))
-    .replace('<!-- footer -->', () => read(footerPath));
+    .replace('<!-- footer -->', () => read(footerPath))
+    .replace(/(src|href)="\/(?!\/)/g, `$1="${base}`);
 }
 
 // Le dice a Webpack qué HTML debe vigilar
@@ -98,7 +102,7 @@ module.exports = (env, argv) => {
             filename: page.filename,
             chunks: ['main'],
             cache: false,
-            templateContent: () => renderPageTemplate(page.template),
+            templateContent: () => renderPageTemplate(page.template, page.filename),
           })
       ),
       new CopyWebpackPlugin({
