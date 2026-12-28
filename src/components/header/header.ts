@@ -107,16 +107,26 @@ function iniciarPill(menu: HTMLUListElement): void {
 // Nota: esta zona todavía no realiza la traducción de la página.
 // ============================================================================
 
-const idiomas = document.querySelectorAll<HTMLButtonElement>('.lang-option');
+// 3. SELECTOR DE IDIOMA: cambia entre la página en español y en inglés
+const idiomaActual = document.documentElement.lang;
 
-idiomas.forEach((opcion) => {
+document.querySelectorAll<HTMLButtonElement>('.lang-option').forEach((opcion) => {
+  if (opcion.lang === idiomaActual) opcion.setAttribute('aria-current', 'true');
+  else opcion.removeAttribute('aria-current');
+
   opcion.addEventListener('click', () => {
-    idiomas.forEach((otra) => otra.removeAttribute('aria-current'));
-    opcion.setAttribute('aria-current', 'true');
+    if (opcion.lang === idiomaActual) return;
+
+    const logo = document.querySelector<HTMLAnchorElement>('.navbar-brand');
+    if (!logo) return;
+
+    // Carpeta raíz del sitio, sin "en/"
+    const raiz = logo.pathname.replace(/en\/$/, '');
+    const pagina = window.location.pathname.slice(raiz.length).replace(/^en\//, '');
+
+    window.location.assign(raiz + (opcion.lang === 'en' ? 'en/' : '') + pagina);
   });
 });
-
-// Fin de la zona 3: selector de idioma
 
 
 // ============================================================================

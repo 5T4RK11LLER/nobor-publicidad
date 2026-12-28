@@ -38,9 +38,12 @@ if (contenedor) {
     attribution: '&copy; OpenStreetMap contributors',
   }).addTo(mapa);
 
-   const pin = L.divIcon({
+     // Usa la misma imagen del logo del header
+  const rutaLogo = document.querySelector<HTMLImageElement>('.navbar-brand img')?.src ?? '';
+
+  const pin = L.divIcon({
     className: 'pin-nobor',
-    html: '<span><img src="../logo/light-icon.png" alt=""></span>',
+    html: `<span><img src="${rutaLogo}" alt=""></span>`,
     iconSize: [52, 64],
     iconAnchor: [26, 63], // la punta señala el lugar
   });
