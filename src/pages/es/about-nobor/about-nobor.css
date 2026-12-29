@@ -56,8 +56,11 @@
     color: var(--texto, #24212c);
     font-size: 0.95rem;
     line-height: 1.65;
-    text-align: justify;
-    hyphens: auto;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 
@@ -137,6 +140,9 @@
     letter-spacing: -0.025em;
     text-align: left;
     text-wrap: balance;
+    hyphens: none;
+    -webkit-hyphens: none;
+    word-break: normal;
 }
 
 .nobor-mision-texto {
@@ -145,8 +151,11 @@
     color: var(--texto, #24212c);
     font-size: 0.94rem;
     line-height: 1.65;
-    text-align: justify;
-    hyphens: auto;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 
@@ -216,7 +225,11 @@
     color: rgba(244, 241, 248, 0.92);
     font-size: 0.96rem;
     line-height: 1.65;
-    text-align: justify;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 .nobor-cta-subtitulo {
@@ -450,8 +463,12 @@
     .nobor-mision-texto,
     .nobor-cta-texto {
         font-size: 0.93rem;
-        line-height: 1.7;
+        line-height: 1.65;
+        text-align: left;
+        hyphens: none;
+        -webkit-hyphens: none;
         overflow-wrap: break-word;
+        word-break: normal;
     }
 
     .nobor-media {
@@ -479,7 +496,12 @@
 
     .nobor-mision-titulo {
         margin-bottom: 1rem;
-        font-size: clamp(1.7rem, 6vw, 2.2rem);
+        font-size: clamp(1.45rem, 5.5vw, 2.2rem);
+        line-height: 1.2;
+        hyphens: none;
+        -webkit-hyphens: none;
+        word-break: normal;
+        text-wrap: pretty;
     }
 
     .nobor-mision-titulo br {
@@ -579,7 +601,7 @@
     }
 
     .nobor-mision-titulo {
-        font-size: 1.75rem;
+        font-size: 1.6rem;
     }
 
     .nobor-cta {
