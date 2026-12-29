@@ -497,15 +497,21 @@
     .nobor-mision-titulo {
         margin-bottom: 1rem;
         font-size: clamp(1.45rem, 5.5vw, 2.2rem);
-        line-height: 1.2;
+        line-height: 1.25;
+        letter-spacing: 0;
         hyphens: none;
         -webkit-hyphens: none;
         word-break: normal;
-        text-wrap: pretty;
+        text-wrap: normal;
     }
 
     .nobor-mision-titulo br {
-        display: none;
+        content: " ";
+        display: inline;
+    }
+
+    .nobor-mision-titulo br::after {
+        content: " ";
     }
 
     .nobor-mision-texto {
