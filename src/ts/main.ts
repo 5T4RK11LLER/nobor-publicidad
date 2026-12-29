@@ -25,3 +25,5 @@ import '../styles/services.css';
 import '../pages/es/about-nobor/about-nobor.css';
 import '../pages/es/contact/contact.css';
 import '../pages/es/contact/contact';
+
+import './about-nobor-form';
