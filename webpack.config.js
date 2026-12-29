@@ -25,22 +25,40 @@ const pages = idiomas.flatMap((idioma) =>
 );
 
 const components = {
-  '<!-- header -->': 'src/components/header/header.html',
-  '<!-- footer -->': 'src/components/footer/footer.html',
-  '<!-- contact-form -->': 'src/components/contact-form/contact-form.html',
+  '<!-- header -->': 'header',
+  '<!-- footer -->': 'footer',
+  '<!-- contact-form -->': 'contact-form',
 };
 
-const enIngles = (ruta) => ruta.replace(/\.html$/, '.en.html');
+// Busca el HTML de un componente en las distribuciones más habituales
+function buscarComponente(nombre, idioma) {
+  const opciones = [
+    `src/components/${idioma}/${nombre}/${nombre}.html`,
+    `src/components/${idioma}/${nombre}/${nombre}.${idioma}.html`,
+    `src/components/${idioma}/${nombre}.html`,
+    `src/components/${idioma}/${nombre}.${idioma}.html`,
+    `src/components/${nombre}/${idioma}/${nombre}.html`,
+    `src/components/${nombre}/${idioma}/${nombre}.${idioma}.html`,
+  ];
+  const ruta = opciones.find((opcion) => fs.existsSync(resolve(opcion)));
+
+  if (!ruta) {
+    throw new Error(`No encuentro "${nombre}" (${idioma}). Probé:\n${opciones.join('\n')}`);
+  }
+  return ruta;
+}
 
 function renderPageTemplate(templatePath, filename) {
   // Sube una carpeta por cada nivel de la página
   const base = '../'.repeat(filename.split('/').length - 1) || './';
+  const idioma = filename.startsWith('en/') ? 'en' : 'es';
   let html = read(templatePath);
 
-  Object.entries(components).forEach(([marca, ruta]) => {
-    // En inglés usa la versión .en.html, si existe
-    const usarIngles = filename.startsWith('en/') && fs.existsSync(resolve(enIngles(ruta)));
-    html = html.replace(marca, () => read(usarIngles ? enIngles(ruta) : ruta));
+  Object.entries(components).forEach(([marca, nombre]) => {
+    // Solo busca el componente si la página lo usa
+    if (html.includes(marca)) {
+      html = html.replace(marca, () => read(buscarComponente(nombre, idioma)));
+    }
   });
 
   return html.replace(/(src|href)="\/(?!\/)/g, `$1="${base}`);
@@ -50,11 +68,10 @@ function renderPageTemplate(templatePath, filename) {
 const watchHtmlPlugin = {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap('WatchHtml', (compilation) => {
-      const parciales = Object.values(components)
-        .flatMap((ruta) => [ruta, enIngles(ruta)])
-        .filter((ruta) => fs.existsSync(resolve(ruta)));
+      // Vigila la carpeta entera de componentes y cada página
+      compilation.contextDependencies.add(resolve('src/components'));
 
-      [...parciales, ...pages.map((p) => p.template)]
+      pages.map((p) => p.template)
         .forEach((file) => compilation.fileDependencies.add(resolve(file)));
     });
   },
